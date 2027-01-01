@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+security_events.csv
+recordings/
+snapshots/
+.env
+.env.*
+!.env.example
+staticfiles/
+media/
+corona-free/node_modules/

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Dashboard</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #1c1e21;
+        }
+        #video-container {
+            margin: 20px auto;
+            border: 1px solid #dddfe2;
+            background-color: #000;
+            width: 640px;
+            height: 480px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        #live-feed {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Security Monitoring Dashboard</h1>
+    <div id="video-container">
+        <img id="live-feed" src="" alt="Live Video Feed">
+    </div>
+
+    <script>
+        const videoSocket = new WebSocket('ws://' + window.location.host + '/ws/video_feed/');
+
+        videoSocket.onmessage = function(e) {
+            const data = JSON.parse(e.data);
+            // The server will send frames with a 'type' of 'video_frame'
+            document.querySelector('#live-feed').src = 'data:image/jpeg;base64,' + data.frame;
+        };
+
+        videoSocket.onclose = function(e) {
+            console.error('Video socket closed unexpectedly');
+        };
+    </script>
+</body>
+</html>
