@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MACHINE LEARNING-POWERED ANOMALY DETECTION FOR ARMED ASSAULTS
 
 Final-year Computer Science degree project at **St. Joseph College of Engineering and Technology**.
@@ -86,3 +87,6 @@ Update [`config.py`](config.py) to change the video source, model path, detectio
 The project is designed around a video source accessible to the machine performing inference. A cloud server cannot use your computer's webcam simply by setting `VIDEO_SOURCE = 0`; the camera feed must be securely made available to the server, or inference must run on a computer that can access the camera.
 
 Before exposing the dashboard to the internet, configure production secrets and allowed hosts, use a remotely reachable Redis service, serve WebSockets securely over `wss://`, and plan persistent storage for event data and recordings. The current development settings are not production-ready.
+=======
+# anormaly_detection
+>>>>>>> origin/main
